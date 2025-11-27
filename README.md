@@ -79,27 +79,27 @@ python run_agent_hybrid.py --batch sample_questions_hybrid_eval.jsonl --out outp
 ## Project Structure
 
 ```
-â”œâ”€â”€ agent/
-â”‚   â”œâ”€â”€ graph_hybrid.py          # Main agent logic (synchronous)
-â”‚   â”œâ”€â”€ dspy_signatures.py       # DSPy signatures (Router, Planner, TextToSQL, Synthesizer)
-â”‚   â”œâ”€â”€ dspy_config.py           # DSPy configuration with Ollama
-â”‚   â”œâ”€â”€ rag/
-â”‚   â”‚   â””â”€â”€ retrieval.py         # TF-IDF retriever
-â”‚   â”œâ”€â”€ tools/
-â”‚   â”‚   â”œâ”€â”€ sqlite_tool.py       # Database access
-â”‚   â”‚   â””â”€â”€ logger.py            # Trace logging
-â”‚   â””â”€â”€ utils/
-â”‚       â””â”€â”€ validator.py         # Format validation
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ northwind.db             # Northwind SQLite database
-â”œâ”€â”€ docs/                        # Document corpus for RAG
-â”‚   â”œâ”€â”€ marketing_calendar.md
-â”‚   â”œâ”€â”€ kpi_definitions.md
-â”‚   â”œâ”€â”€ catalog.md
-â”‚   â””â”€â”€ product_policy.md
-â”œâ”€â”€ run_agent_hybrid.py          # CLI entrypoint
-â”œâ”€â”€ sample_questions_hybrid_eval.jsonl  # Evaluation questions
-â””â”€â”€ outputs_hybrid.jsonl         # Generated answers
+├── agent/
+│   ├── graph_hybrid.py          # Main agent logic (synchronous)
+│   ├── dspy_signatures.py       # DSPy signatures (Router, Planner, TextToSQL, Synthesizer)
+│   ├── dspy_config.py           # DSPy configuration with Ollama
+│   ├── rag/
+│   │   └── retrieval.py         # TF-IDF retriever
+│   ├── tools/
+│   │   ├── sqlite_tool.py       # Database access
+│   │   └── logger.py            # Trace logging
+│   └── utils/
+│       └── validator.py         # Format validation
+├── data/
+│   └── northwind.db             # Northwind SQLite database
+├── docs/                        # Document corpus for RAG
+│   ├── marketing_calendar.md
+│   ├── kpi_definitions.md
+│   ├── catalog.md
+│   └── product_policy.md
+├── run_agent_hybrid.py          # CLI entrypoint
+├── sample_questions_hybrid_eval.jsonl  # Evaluation questions
+└── outputs_hybrid.jsonl         # Generated answers
 ```
 
 ## Notes
