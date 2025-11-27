@@ -15,16 +15,17 @@ A local AI agent that answers retail analytics questions by combining RAG (Retri
 
 The production agent is a LangGraph (`agent/graph_hybrid.py`) with eight nodes and two repair loops:
 
-1. **Router (DSPy)** â€“ classifies each question into `rag`, `sql`, or `hybrid`.
-2. **Planner (DSPy)** â€“ extracts date ranges, KPI definitions, and entities to guide downstream tools.
-3. **Retriever** â€“ TF-IDF over `docs/` returning chunk IDs + text for the synthesizer/citations.
-4. **NLâ†’SQL (DSPy, optimized)** â€“ generates SQL with schema and constraints, retrying up to 2Ã— on failure.
-5. **Executor** â€“ runs SQL against `data/northwind.db`, captures columns/rows, and infers table citations.
-6. **SQL Validator** â€“ shape-checks rows vs. `format_hint`; failing runs trigger the NLâ†’SQL repair loop.
-7. **Synthesizer (DSPy)** â€“ produces the typed answer plus provisional citations using both SQL + RAG context.
-8. **Answer Guard** â€“ coerces the answer into the requested type, enforces citation coverage, and retries synthesis if needed.
+1. **Router (DSPy)** – classifies each question into `rag`, `sql`, or `hybrid`.
+2. **Planner (DSPy)** – extracts date ranges, KPI definitions, and entities to guide downstream tools.
+3. **Retriever** – TF-IDF over `docs/` returning chunk IDs + text for the synthesizer/citations.
+4. **NL→SQL (DSPy, optimized)** – generates SQL with schema and constraints, retrying up to 2× on failure.
+5. **Executor** – runs SQL against `data/northwind.db`, captures columns/rows, and infers table citations.
+6. **SQL Validator** – shape-checks rows vs. `format_hint`; failing runs trigger the NL→SQL repair loop.
+7. **Synthesizer (DSPy)** – produces the typed answer plus provisional citations using both SQL + RAG context.
+8. **Answer Guard** – coerces the answer into the requested type, enforces citation coverage, and retries synthesis if needed.
 
 A `TraceLogger` appends every node transition to `logs/trace.jsonl`, satisfying the checkpointer/trace requirement.
+
 
 ### DSPy Optimization
 
